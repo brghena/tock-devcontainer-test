@@ -1,0 +1,30 @@
+// For format details, see https://aka.ms/vscode-remote/devcontainer.json
+{
+    "name": "vscode-tockos",
+
+    // Base setup for Docker container
+    "build": {
+	// Path is relative to the devcontainer.json file.
+	"dockerfile": "Dockerfile"
+    },
+
+    // Features to add to the dev container. More info: https://containers.dev/features.
+    // TODO: are features the right way to do this? It's weird that they come _after_ the Dockerfile runs...
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {},
+        "ghcr.io/devcontainers-extra/features/wget-apt-get:1": {},
+        "ghcr.io/devcontainers-extra/features/curl-apt-get:1": {},
+        "ghcr.io/jajera/features/zip:1": {},
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/rust:1": {}
+    },
+
+    "runArgs": [
+        "--net", "host",
+        "-e", "DISPLAY=${env:DISPLAY}",
+        "-v", "/tmp/.X11-unix:/tmp/.X11-unix"
+    ],
+
+    // Features are added _after_ the Dockerfile is run, so this script needs to run after that
+    "postCreateCommand": "bash /workspaces/tock-devcontainer/postCreate-setup.sh"
+}
